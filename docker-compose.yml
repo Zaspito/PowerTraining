@@ -1,0 +1,54 @@
+services:
+  web:
+    build: .
+    container_name: powertraining_web
+    ports:
+      - "8080:80"
+    environment:
+      GYM_DB_HOST: db
+      GYM_DB_NAME: gym_routine_db
+      GYM_DB_USER: gym
+      GYM_DB_PASS: gym_password
+      GYM_DB_CHARSET: utf8mb4
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    container_name: powertraining_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: gym_routine_db
+      MYSQL_USER: gym
+      MYSQL_PASSWORD: gym_password
+      MYSQL_ROOT_PASSWORD: root_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ugym", "-pgym_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: powertraining_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: gym
+      PMA_PASSWORD: gym_password
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

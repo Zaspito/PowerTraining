@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbfaf7">
+    <meta name="description" content="Consulta y gestiona los ejercicios favoritos de tu cuenta en PowerTraining.">
+    <title>Favoritos — PowerTraining</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pro-theme.css">
+    <link rel="stylesheet" href="../css/clarity-theme.css">
+    <link rel="stylesheet" href="../css/quality-pass.css">
+    <link rel="stylesheet" href="../css/final-polish.css">
+    <link rel="stylesheet" href="../css/page-3d-backgrounds.css">
+    <link rel="stylesheet" href="../css/premium-final-pass.css">
+    <link rel="stylesheet" href="../css/client-ready-fixes.css">
+    <link rel="stylesheet" href="../css/distribution-clean-fix.css">
+    <link rel="stylesheet" href="../css/surgical-final-fix.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+</head>
+<body>
+    <div class="page-content">
+        <div class="container container-narrow">
+            <div class="page-header fade-in">
+                <p class="page-kicker">Biblioteca personal</p>
+                <h1>Tus ejercicios favoritos</h1>
+                <p>Los ejercicios marcados aquí reciben más peso en futuras rutinas, lo que permite personalizar la experiencia de uso.</p>
+            </div>
+
+            <div id="favorites-list" class="favorites-layout fade-in"></div>
+        </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script>
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            currentUser = await checkSession();
+            if (!currentUser) {
+                redirectTo('pages/login.html');
+                return;
+            }
+
+            buildNav(currentUser, 'favorites');
+            await loadFavorites();
+        });
+
+        async function loadFavorites() {
+            const container = document.getElementById('favorites-list');
+
+            try {
+                const data = await apiRequest('favorites/list.php');
+                const favorites = data.favorites || [];
+
+                if (!favorites.length) {
+                    container.innerHTML = `
+                        <div class="empty-list">
+                            <p>Aún no has marcado ejercicios como favoritos.</p>
+                            <a href="generator.html" class="link-accent link-accent-center">Generar una rutina</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const grouped = favorites.reduce((accumulator, exercise) => {
+                    const groupName = exercise.muscle_group_name || 'Otros';
+                    if (!accumulator[groupName]) {
+                        accumulator[groupName] = [];
+                    }
+                    accumulator[groupName].push(exercise);
+                    return accumulator;
+                }, {});
+
+                container.innerHTML = Object.entries(grouped).map(([groupName, exercises]) => `
+                    <section class="fav-group">
+                        <div class="fav-group-title">
+                            <h3>${groupName}</h3>
+                            <span class="fav-count">${exercises.length}</span>
+                        </div>
+                        <div class="fav-items">
+                            ${exercises.map((exercise) => `
+                                <article class="fav-item" id="fav-${exercise.id}">
+                                    <div class="fav-info">
+                                        <span class="fav-name">${exercise.name}</span>
+                                        <span class="fav-meta">${EQUIPMENT_LABELS[exercise.equipment_type] || exercise.equipment_type} · ${OBJECTIVE_LABELS[exercise.objective] || exercise.objective}</span>
+                                    </div>
+                                    <div class="fav-actions">
+                                        ${exercise.video_url ? `<button type="button" class="btn-icon" onclick="openVideoModal('${exercise.video_url}', '${exercise.name.replace(/'/g, "\\'")}')" title="Ver vídeo">▶</button>` : ''}
+                                        <button type="button" class="btn-icon btn-icon-danger" onclick="removeFavorite(${exercise.id})" title="Quitar de favoritos">✕</button>
+                                    </div>
+                                </article>
+                            `).join('')}
+                        </div>
+                    </section>
+                `).join('');
+            } catch (error) {
+                showToast('No se han podido cargar los favoritos: ' + error.message, 'error');
+            }
+        }
+
+        async function removeFavorite(exerciseId) {
+            try {
+                await apiRequest('favorites/toggle.php', 'POST', { exercise_id: exerciseId });
+                showToast('Ejercicio eliminado de favoritos.', 'success');
+                setTimeout(() => loadFavorites(), 200);
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+    </script>
+    <script type="module" src="../js/page-3d-backgrounds.js"></script>
+    <script src="../js/premium-flow.js"></script>
+</body>
+</html>

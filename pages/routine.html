@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbfaf7">
+    <meta name="description" content="Consulta el detalle de una rutina generada: ejercicios, series, repeticiones, descansos y vídeos demostrativos.">
+    <title>Detalle de rutina — PowerTraining</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pro-theme.css">
+    <link rel="stylesheet" href="../css/clarity-theme.css">
+    <link rel="stylesheet" href="../css/quality-pass.css">
+    <link rel="stylesheet" href="../css/final-polish.css">
+    <link rel="stylesheet" href="../css/page-3d-backgrounds.css">
+    <link rel="stylesheet" href="../css/premium-final-pass.css">
+    <link rel="stylesheet" href="../css/client-ready-fixes.css">
+    <link rel="stylesheet" href="../css/distribution-clean-fix.css">
+    <link rel="stylesheet" href="../css/surgical-final-fix.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+</head>
+<body>
+    <div class="page-content">
+        <div class="container container-narrow">
+            <div id="routine-container" class="routine-shell">
+                <div class="empty-list">
+                    <div class="loading-spinner big-spinner spinner-block"></div>
+                    <p>Cargando la rutina seleccionada...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script>
+        let currentUser = null;
+        let currentRoutine = null;
+        let userFavorites = new Set();
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            currentUser = await checkSession();
+            if (!currentUser) {
+                redirectTo('pages/login.html');
+                return;
+            }
+
+            buildNav(currentUser, 'generator');
+            await loadFavorites();
+            await loadRoutine();
+
+            const pendingToast = sessionStorage.getItem('pendingToast');
+            if (pendingToast) {
+                const toastData = JSON.parse(pendingToast);
+                setTimeout(() => showToast(toastData.message, toastData.type), 150);
+                sessionStorage.removeItem('pendingToast');
+            }
+        });
+
+        async function loadFavorites() {
+            try {
+                const data = await apiRequest('favorites/list.php');
+                (data.favorites || []).forEach((favorite) => userFavorites.add(parseInt(favorite.id, 10)));
+            } catch {
+                userFavorites = new Set();
+            }
+        }
+
+        async function loadRoutine() {
+            const params = new URLSearchParams(window.location.search);
+            const routineId = params.get('id');
+
+            if (routineId) {
+                try {
+                    const data = await apiRequest(`routines/show.php?id=${encodeURIComponent(routineId)}`);
+                    currentRoutine = data.routine;
+                    renderRoutine(currentRoutine);
+                    return;
+                } catch (error) {
+                    renderEmptyState(error.message);
+                    return;
+                }
+            }
+
+            const cachedRoutine = sessionStorage.getItem('lastRoutine');
+            if (!cachedRoutine) {
+                renderEmptyState('No se ha encontrado la rutina solicitada.');
+                return;
+            }
+
+            currentRoutine = JSON.parse(cachedRoutine);
+            renderRoutine(currentRoutine);
+        }
+
+        function renderEmptyState(message) {
+            document.getElementById('routine-container').innerHTML = `
+                <div class="empty-list">
+                    <p>${message}</p>
+                    <a href="generator.html" class="link-accent link-accent-center">Volver al generador</a>
+                </div>
+            `;
+        }
+
+        function renderRoutine(routine) {
+            const muscleGroups = Array.isArray(routine.muscle_groups)
+                ? routine.muscle_groups.join(', ')
+                : (routine.muscle_groups || 'Sin especificar');
+
+            const completionBadge = routine.completed
+                ? `<span class="tag tag-green">✓ Completada</span>${routine.points_earned ? `<span class="tag tag-yellow">+${routine.points_earned} pts</span>` : ''}`
+                : '<span class="tag tag-gray">Pendiente</span>';
+
+            const actionButton = routine.completed
+                ? `<a href="dashboard.html" class="btn btn-outline">Volver al dashboard</a>`
+                : `<button type="button" class="btn btn-primary" onclick="completeRoutine(${routine.id})">Marcar como completada</button>`;
+
+            const html = `
+                <section class="routine-top fade-in visible">
+                    <div>
+                        <p class="hero-tag">Rutina generada</p>
+                        <h1 class="routine-title-spaced">${routine.name}</h1>
+                        <p class="routine-subline">${muscleGroups}</p>
+                        <div class="routine-tags">
+                            <span class="tag tag-outline">⏱ ${routine.duration} min</span>
+                            <span class="tag tag-outline">${routine.exercises.length} ejercicios</span>
+                            <span class="tag tag-outline">${EQUIPMENT_LABELS[routine.equipment] || routine.equipment}</span>
+                            <span class="tag tag-outline">${OBJECTIVE_LABELS[routine.objective] || routine.objective}</span>
+                            ${completionBadge}
+                        </div>
+                    </div>
+                    <div class="routine-actions">
+                        ${actionButton}
+                        <a href="generator.html" class="btn btn-outline">Generar otra</a>
+                    </div>
+                </section>
+
+                <section class="exercise-list fade-in visible">
+                    ${routine.exercises.map((exercise, index) => renderExerciseCard(exercise, index)).join('')}
+                </section>
+
+                <div class="routine-bottom fade-in visible">
+                    <a href="favorites.html" class="btn btn-outline">Gestionar favoritos</a>
+                    <a href="dashboard.html" class="btn btn-outline">Ir al dashboard</a>
+                </div>
+            `;
+
+            document.getElementById('routine-container').innerHTML = html;
+        }
+
+        function renderExerciseCard(exercise, index) {
+            const isFavorite = userFavorites.has(exercise.id);
+            return `
+                <article class="ex-row">
+                    <div class="ex-num">${String(index + 1).padStart(2, '0')}</div>
+                    <div class="ex-body">
+                        <div class="ex-top-row">
+                            <div>
+                                <span class="ex-name">${exercise.name}</span>
+                                <div class="ex-meta ex-meta-spacing">
+                                    <span>${exercise.sets} series</span>
+                                    <span class="ex-meta-sep">·</span>
+                                    <span>${exercise.reps} repeticiones</span>
+                                    <span class="ex-meta-sep">·</span>
+                                    <span>${exercise.rest_seconds} s descanso</span>
+                                    ${exercise.equipment_type ? `<span class="ex-meta-sep">·</span><span>${EQUIPMENT_LABELS[exercise.equipment_type] || exercise.equipment_type}</span>` : ''}
+                                </div>
+                            </div>
+                            <div class="ex-actions-inline">
+                                ${exercise.video_url ? `<button type="button" class="btn-icon" title="Ver vídeo" onclick="openVideoModal('${exercise.video_url}', '${exercise.name.replace(/'/g, "\\'")}')">▶</button>` : ''}
+                                <button type="button" class="btn-icon ${isFavorite ? 'fav-active' : ''}" title="${isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos'}" onclick="toggleFav(${exercise.id}, this)">${isFavorite ? '♥' : '♡'}</button>
+                            </div>
+                        </div>
+                        ${exercise.description ? `<p class="ex-desc">${exercise.description}</p>` : ''}
+                    </div>
+                </article>
+            `;
+        }
+
+        async function completeRoutine(routineId) {
+            const confirmed = await showConfirmModal('¿Quieres marcar esta rutina como completada?');
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+                const data = await apiRequest('routines/complete.php', 'POST', { routine_id: routineId });
+                let message = data.message;
+                if (data.penalties && data.penalties.length) {
+                    const penalties = data.penalties.map((penalty) => `${penalty.muscle}: ${penalty.penalty} pts`).join(' · ');
+                    message += ` ${penalties}`;
+                }
+                const resultType = data.penalties && data.penalties.length ? 'warning' : 'success';
+                if (typeof showCompletionModal === 'function') {
+                    await showCompletionModal(message, resultType);
+                } else {
+                    showToast(message, resultType);
+                }
+                window.location.reload();
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+
+        async function toggleFav(exerciseId, button) {
+            try {
+                const data = await apiRequest('favorites/toggle.php', 'POST', { exercise_id: exerciseId });
+                if (data.favorited) {
+                    userFavorites.add(exerciseId);
+                    button.classList.add('fav-active');
+                    button.textContent = '♥';
+                    button.title = 'Quitar de favoritos';
+                } else {
+                    userFavorites.delete(exerciseId);
+                    button.classList.remove('fav-active');
+                    button.textContent = '♡';
+                    button.title = 'Añadir a favoritos';
+                }
+                showToast(data.message, 'success');
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+    </script>
+    <script type="module" src="../js/page-3d-backgrounds.js"></script>
+    <script src="../js/premium-flow.js"></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbfaf7">
+    <meta name="description" content="Edita tu perfil, consulta tu suscripción y revisa el historial de puntos en PowerTraining.">
+    <title>Perfil y ajustes — PowerTraining</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pro-theme.css">
+    <link rel="stylesheet" href="../css/clarity-theme.css">
+    <link rel="stylesheet" href="../css/quality-pass.css">
+    <link rel="stylesheet" href="../css/final-polish.css">
+    <link rel="stylesheet" href="../css/page-3d-backgrounds.css">
+    <link rel="stylesheet" href="../css/premium-final-pass.css">
+    <link rel="stylesheet" href="../css/client-ready-fixes.css">
+    <link rel="stylesheet" href="../css/distribution-clean-fix.css">
+    <link rel="stylesheet" href="../css/surgical-final-fix.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+</head>
+<body>
+    <div class="page-content">
+        <div class="container">
+            <div class="page-header fade-in">
+                <p class="page-kicker">Cuenta y configuración</p>
+                <h1>Perfil, suscripción y puntos</h1>
+                <p>Actualiza tus datos, revisa el estado del plan y consulta el detalle del sistema de puntos.</p>
+            </div>
+
+            <div class="profile-layout">
+                <div class="profile-stack fade-in">
+                    <section class="settings-section">
+                        <div>
+                            <h3 class="settings-title">Datos personales</h3>
+                            <p class="muted">Puedes actualizar tu nombre de usuario, correo y contraseña.</p>
+                        </div>
+
+                        <form id="profile-form">
+                            <div class="form-group">
+                                <label for="username">Nombre de usuario</label>
+                                <input type="text" id="username" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Correo electrónico</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Nueva contraseña</label>
+                                <input type="password" id="password" class="form-control" placeholder="Déjala vacía si no la cambias" minlength="6">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                        </form>
+                    </section>
+
+                    <section class="settings-section points-history-section">
+                        <div>
+                            <h3 class="settings-title">Historial de puntos</h3>
+                            <p class="muted">Cada operación queda registrada para poder justificar el saldo acumulado.</p>
+                        </div>
+                        <div id="points-history"></div>
+                    </section>
+                </div>
+
+                <aside class="profile-side fade-in">
+                    <section class="settings-section">
+                        <div>
+                            <h3 class="settings-title">Suscripción</h3>
+                            <p class="muted">Resumen del plan actual y del límite mensual de generación.</p>
+                        </div>
+                        <div id="subscription-info"></div>
+                        <button class="btn btn-outline" id="upgrade-btn" type="button" style="display:none;" onclick="toggleSubscription()"></button>
+                    </section>
+
+                    <section class="settings-section">
+                        <div class="settings-row">
+                            <div>
+                                <h3 class="settings-title">Puntos</h3>
+                                <p class="muted">Se obtienen al completar rutinas y se pueden canjear por sesiones extra.</p>
+                            </div>
+                            <div class="points-badge" id="points-value">0</div>
+                        </div>
+                        <button class="btn btn-outline btn-sm" id="redeem-btn" type="button" style="display:none;" onclick="redeemPoints()">Canjear 1000 puntos</button>
+                    </section>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script>
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            currentUser = await checkSession();
+            if (!currentUser) {
+                redirectTo('pages/login.html');
+                return;
+            }
+
+            buildNav(currentUser, 'profile');
+            await loadProfile();
+            await loadPoints();
+        });
+
+        async function loadProfile() {
+            try {
+                const data = await apiRequest('users/profile.php');
+                const user = data.user;
+
+                document.getElementById('username').value = user.username;
+                document.getElementById('email').value = user.email;
+
+                renderSubscription(user);
+            } catch (error) {
+                showToast('No se ha podido cargar el perfil: ' + error.message, 'error');
+            }
+        }
+
+        function renderSubscription(user) {
+            const container = document.getElementById('subscription-info');
+            const button = document.getElementById('upgrade-btn');
+
+            if (user.subscription_type === 'premium') {
+                container.innerHTML = `
+                    <div class="summary-block">
+                        <strong class="profile-label-strong">Plan premium activo</strong>
+                        <p class="muted">Rutinas ilimitadas, historial completo y sistema de puntos como motivación adicional.</p>
+                    </div>
+                `;
+                button.textContent = 'Cambiar a plan gratuito';
+                button.className = 'btn btn-outline';
+                button.style.display = 'inline-flex';
+                return;
+            }
+
+            const used = parseInt(user.routines_used_this_month, 10) || 0;
+            const total = 10 + (parseInt(user.bonus_routines, 10) || 0);
+            const percentage = total > 0 ? Math.min(100, (used / total) * 100) : 0;
+
+            container.innerHTML = `
+                <div class="summary-block">
+                    <strong class="profile-label-strong">Plan gratuito</strong>
+                    <p class="muted">${used} de ${total} rutinas utilizadas este mes.</p>
+                    <div class="progress-bar profile-progress-spacing">
+                        <div class="progress-fill" style="width:${percentage}%"></div>
+                    </div>
+                </div>
+            `;
+            button.textContent = 'Actualizar a premium';
+            button.className = 'btn btn-primary';
+            button.style.display = 'inline-flex';
+        }
+
+        async function loadPoints() {
+            try {
+                const data = await apiRequest('points/balance.php');
+                document.getElementById('points-value').textContent = data.balance;
+
+                if (data.balance >= 1000 && currentUser.subscription_type !== 'premium') {
+                    document.getElementById('redeem-btn').style.display = 'inline-flex';
+                }
+
+                const historyContainer = document.getElementById('points-history');
+                const history = data.history || [];
+                if (!history.length) {
+                    historyContainer.innerHTML = '<div class="empty-list">Todavía no hay movimientos de puntos registrados.</div>';
+                    return;
+                }
+
+                historyContainer.innerHTML = history.map((entry) => `
+                    <div class="history-row">
+                        <div>
+                            <span class="history-reason">${entry.reason}</span>
+                            <span class="history-date">${formatDate(entry.created_at)}</span>
+                        </div>
+                        <span class="tag ${parseInt(entry.points, 10) >= 0 ? 'tag-green' : 'tag-red'}">${parseInt(entry.points, 10) >= 0 ? '+' : ''}${entry.points}</span>
+                    </div>
+                `).join('');
+            } catch (error) {
+                showToast('No se ha podido cargar el balance de puntos: ' + error.message, 'error');
+            }
+        }
+
+        document.getElementById('profile-form').addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const payload = {
+                username: document.getElementById('username').value,
+                email: document.getElementById('email').value
+            };
+
+            const password = document.getElementById('password').value;
+            if (password) {
+                payload.password = password;
+            }
+
+            try {
+                await apiRequest('users/profile.php', 'POST', payload);
+                showToast('Perfil actualizado correctamente.', 'success');
+                document.getElementById('password').value = '';
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        });
+
+        async function redeemPoints() {
+            const confirmed = await showConfirmModal('¿Quieres canjear 1000 puntos por una rutina extra?');
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+                const data = await apiRequest('points/redeem.php', 'POST');
+                showToast(data.message, 'success');
+                setTimeout(() => window.location.reload(), 700);
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+
+        async function toggleSubscription() {
+            const targetType = currentUser.subscription_type === 'premium' ? 'free' : 'premium';
+
+            if (targetType === 'free') {
+                const confirmed = await showConfirmModal('¿Estás seguro de que deseas cambiar al plan gratuito? Perderás el acceso a rutinas ilimitadas.');
+                if (!confirmed) return;
+                try {
+                    const data = await apiRequest('users/subscription.php', 'POST', { subscription_type: 'free' });
+                    showToast(data.message, 'success');
+                    setTimeout(() => window.location.reload(), 700);
+                } catch (error) {
+                    showToast(error.message, 'error');
+                }
+                return;
+            }
+
+            /* ── Google Pay integration (TEST mode) ── */
+            if (typeof google === 'undefined' || !google.payments) {
+                showToast('Google Pay no está disponible en este navegador.', 'error');
+                return;
+            }
+
+            const paymentsClient = new google.payments.api.PaymentsClient({ environment: 'TEST' });
+
+            const paymentRequest = {
+                apiVersion: 2,
+                apiVersionMinor: 0,
+                allowedPaymentMethods: [{
+                    type: 'CARD',
+                    parameters: {
+                        allowedAuthMethods: ['PAN_ONLY', 'CRYPTOGRAM_3DS'],
+                        allowedCardNetworks: ['VISA', 'MASTERCARD']
+                    },
+                    tokenizationSpecification: {
+                        type: 'PAYMENT_GATEWAY',
+                        parameters: {
+                            gateway: 'example',
+                            gatewayMerchantId: 'exampleGatewayMerchantId'
+                        }
+                    }
+                }],
+                transactionInfo: {
+                    totalPriceStatus: 'FINAL',
+                    totalPrice: '10.00',
+                    currencyCode: 'EUR',
+                    countryCode: 'ES'
+                },
+                merchantInfo: {
+                    merchantName: 'PowerTraining'
+                }
+            };
+
+            try {
+                const paymentData = await paymentsClient.loadPaymentData(paymentRequest);
+                console.log('Google Pay token:', paymentData.paymentMethodData.tokenizationData.token);
+                const data = await apiRequest('users/subscription.php', 'POST', { subscription_type: 'premium' });
+                showToast('¡Pago procesado! Plan premium activado.', 'success');
+                setTimeout(() => window.location.reload(), 700);
+            } catch (error) {
+                if (error.statusCode === 'CANCELED') {
+                    showToast('Pago cancelado.', 'warning');
+                } else {
+                    showToast('Error al procesar el pago: ' + (error.message || 'inténtalo de nuevo.'), 'error');
+                }
+            }
+        }
+    </script>
+    <script async src="https://pay.google.com/gp/p/js/pay.js"></script>
+    <script type="module" src="../js/page-3d-backgrounds.js"></script>
+    <script src="../js/premium-flow.js"></script>
+</body>
+</html>

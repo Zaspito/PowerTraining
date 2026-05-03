@@ -1,0 +1,78 @@
+/* Global subtle 3D backgrounds and auth check accents */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+.page-3d-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.92;
+    mix-blend-mode: normal;
+}
+
+.page-3d-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0.72;
+    filter: saturate(1.02) blur(0px);
+    mask-image: radial-gradient(circle at center, rgba(0,0,0,0.9), rgba(0,0,0,0.58) 58%, transparent 100%);
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+body .page-3d-scene {
+    z-index: 0;
+}
+
+body.page-scene-login .page-3d-canvas,
+body.page-scene-register .page-3d-canvas,
+body.page-scene-contact .page-3d-canvas {
+    opacity: 0.58;
+}
+
+body.page-scene-dashboard .page-3d-canvas,
+body.page-scene-generator .page-3d-canvas,
+body.page-scene-routine .page-3d-canvas,
+body.page-scene-profile .page-3d-canvas,
+body.page-scene-favorites .page-3d-canvas,
+body.page-scene-admin .page-3d-canvas {
+    opacity: 0.5;
+}
+
+.auth-benefits li > span,
+.auth-benefits li span:first-child {
+    color: var(--accent) !important;
+    background: rgba(177, 18, 27, 0.12) !important;
+    border: 1px solid rgba(177, 18, 27, 0.22) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 10px 20px rgba(177, 18, 27, 0.12) !important;
+}
+
+.auth-benefits li strong {
+    color: var(--text) !important;
+}
+
+.auth-benefits li div {
+    color: var(--text-soft) !important;
+}
+
+@media (max-width: 920px) {
+    .page-3d-canvas {
+        opacity: 0.42;
+        mask-image: linear-gradient(180deg, rgba(0,0,0,0.88), rgba(0,0,0,0.5) 65%, transparent 100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-3d-canvas {
+        opacity: 0.32;
+    }
+}

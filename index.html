@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="PowerTraining es una plataforma profesional para generar rutinas de gimnasio personalizadas según objetivo, tiempo, equipamiento y grupos musculares.">
+    <meta name="theme-color" content="#fbfaf7">
+    <title>PowerTraining — Rutinas inteligentes de gimnasio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pro-theme.css">
+    <link rel="stylesheet" href="css/clarity-theme.css">
+    <link rel="stylesheet" href="css/quality-pass.css">
+    <link rel="stylesheet" href="css/final-polish.css">
+    <link rel="stylesheet" href="css/page-3d-backgrounds.css">
+    <link rel="stylesheet" href="css/index-showcase-fix.css">
+    <link rel="stylesheet" href="css/premium-final-pass.css">
+    <link rel="stylesheet" href="css/client-ready-fixes.css">
+    <link rel="stylesheet" href="css/distribution-clean-fix.css">
+    <link rel="stylesheet" href="css/surgical-final-fix.css">
+    <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+
+<body class="home-page">
+    <main>
+        <section class="hero hero-pro">
+            <div class="container">
+                <div class="hero-shell">
+                    <div class="hero-copy fade-in">
+                        <p class="hero-tag">Rutinas personalizadas · Gimnasio digital</p>
+                        <h1>Entrena mejor. Cada sesión a medida.</h1>
+                        <p class="hero-desc">
+                            Elige objetivo, músculos, duración y material disponible. PowerTraining prepara una rutina
+                            guiada con ejercicios, descansos, vídeos, favoritos y seguimiento de puntos en una sola
+                            experiencia.
+                        </p>
+
+                        <div class="hero-buttons">
+                            <a href="pages/register.html" class="btn btn-secondary-cta btn-lg"
+                                id="hero-primary-cta">Crear cuenta gratis</a>
+                            <a href="pages/generator.html" class="btn btn-outline btn-lg">Probar generador</a>
+                        </div>
+
+                        <div class="hero-trust" aria-label="Ventajas principales">
+                            <span>Rutinas por objetivo</span>
+                            <span>Vídeos demostrativos</span>
+                            <span>Progreso medible</span>
+                        </div>
+
+                        <div class="hero-proof">
+                            <div class="hero-stat">
+                                <strong>80+</strong>
+                                <span>ejercicios catalogados</span>
+                            </div>
+                            <div class="hero-stat">
+                                <strong>4</strong>
+                                <span>objetivos de entrenamiento</span>
+                            </div>
+                            <div class="hero-stat">
+                                <strong>24/7</strong>
+                                <span>acceso desde cualquier dispositivo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-aside fade-in" aria-label="Modelo 3D interactivo de PowerTraining">
+                        <div class="three-hero-wrap">
+                            <div class="three-stage" data-three-scene="hero" aria-hidden="true">
+                                <div class="three-fallback-model">
+                                    <span class="fallback-plate fallback-plate-left"></span>
+                                    <span class="fallback-bar"></span>
+                                    <span class="fallback-plate fallback-plate-right"></span>
+                                    <span class="fallback-orbit fallback-orbit-one"></span>
+                                    <span class="fallback-orbit fallback-orbit-two"></span>
+                                </div>
+                            </div>
+
+                            <article class="hero-preview pro-preview-card hero-3d-panel">
+                                <div class="hero-preview-head">
+                                    <div class="hero-preview-title">
+                                        <span>Sesión generada</span>
+                                        <strong>Push Day · Hipertrofia</strong>
+                                    </div>
+                                    <div class="hero-badge">45 min</div>
+                                </div>
+
+                                <div class="session-score">
+                                    <div>
+                                        <small>Equilibrio muscular</small>
+                                        <strong>92%</strong>
+                                    </div>
+                                    <div class="score-ring" aria-hidden="true"><span></span></div>
+                                </div>
+
+                                <div class="preview-exercise-list compact-preview-list">
+                                    <div class="preview-exercise-item">
+                                        <span class="preview-index">01</span>
+                                        <div class="preview-details">
+                                            <strong>Press banca</strong>
+                                            <span>4 series · 8-10 reps · 90 s</span>
+                                        </div>
+                                    </div>
+                                    <div class="preview-exercise-item">
+                                        <span class="preview-index">02</span>
+                                        <div class="preview-details">
+                                            <strong>Press inclinado</strong>
+                                            <span>3 series · 10-12 reps · 75 s</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <div class="device-floating-card floating-card-one hero-signal-card">
+                                <strong>+120 pts</strong>
+                                <span>Sesión completada</span>
+                            </div>
+                            <div class="device-floating-card floating-card-two hero-signal-card">
+                                <strong>Recovery OK</strong>
+                                <span>Sin sobrecarga reciente</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-row fade-in">
+                    <article class="metric-card">
+                        <strong>Personalizado</strong>
+                        <span>Sesiones ajustadas al objetivo, al tiempo disponible y al material que tenga cada
+                            usuario.</span>
+                    </article>
+                    <article class="metric-card">
+                        <strong>Seguimiento</strong>
+                        <span>Panel con historial, puntos, favoritos y rutinas recientes para ver la evolución.</span>
+                    </article>
+                    <article class="metric-card">
+                        <strong>Motivador</strong>
+                        <span>Favoritos, puntos, historial y rutinas completadas para reforzar la constancia.</span>
+                    </article>
+                    <article class="metric-card">
+                        <strong>Preciso</strong>
+                        <span>Prioriza el equilibrio muscular, la duración real y la dificultad para que cada sesión
+                            tenga sentido.</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="features">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <p class="section-tag">Funcionalidades principales</p>
+                    <h2>Una plataforma de entrenamiento completa, clara y moderna.</h2>
+                    <p>PowerTraining reúne generación de rutinas, ejercicios con vídeo, favoritos, progreso y
+                        recompensas para que el usuario pueda entrenar sin depender de hojas sueltas.</p>
+                </div>
+
+                <div class="bento-grid feature-grid">
+                    <article class="feature-card bento-card bento-large fade-in">
+                        <div class="feature-icon">01</div>
+                        <h3>Generador inteligente</h3>
+                        <p>Compone rutinas coherentes según músculos, objetivo, duración y equipamiento. Evita sesiones
+                            improvisadas y mejora la variedad.</p>
+                        <div class="card-mini-row">
+                            <span>Pecho</span><span>Espalda</span><span>Pierna</span><span>Core</span>
+                        </div>
+                    </article>
+                    <article class="feature-card bento-card fade-in">
+                        <div class="feature-icon">02</div>
+                        <h3>Objetivos específicos</h3>
+                        <p>Hipertrofia, fuerza, resistencia o pérdida de grasa con series, repeticiones y descansos
+                            adaptados.</p>
+                    </article>
+                    <article class="feature-card bento-card fade-in">
+                        <div class="feature-icon">03</div>
+                        <h3>Vídeos y técnica</h3>
+                        <p>Cada ejercicio puede incluir vídeo demostrativo para entrenar con más seguridad.</p>
+                    </article>
+                    <article class="feature-card bento-card fade-in">
+                        <div class="feature-icon">04</div>
+                        <h3>Favoritos</h3>
+                        <p>Los ejercicios favoritos se priorizan para que cada rutina se sienta más personal.</p>
+                    </article>
+                    <article class="feature-card bento-card fade-in">
+                        <div class="feature-icon">05</div>
+                        <h3>Historial y puntos</h3>
+                        <p>Registra rutinas completadas, recompensas y seguimiento de progreso desde el dashboard.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="how-it-works">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <p class="section-tag">Cómo funciona</p>
+                    <h2>De la intención al entrenamiento en tres pasos.</h2>
+                    <p>El flujo está pensado para que el usuario configure, entrene y registre su progreso sin perder
+                        tiempo.</p>
+                </div>
+
+                <div class="story-grid process-grid">
+                    <article class="story-card fade-in">
+                        <div class="story-icon">01</div>
+                        <h3>Configura tu sesión</h3>
+                        <p>Elige grupos musculares, objetivo, duración y equipamiento disponible.</p>
+                        <ul>
+                            <li>Selección múltiple de músculos.</li>
+                            <li>Tiempo disponible real.</li>
+                            <li>Rutina adaptada a casa o gimnasio.</li>
+                        </ul>
+                    </article>
+                    <article class="story-card fade-in">
+                        <div class="story-icon">02</div>
+                        <h3>Recibe la rutina</h3>
+                        <p>La plataforma distribuye ejercicios, series, repeticiones y descansos de forma estructurada.
+                        </p>
+                        <ul>
+                            <li>Prioridad por objetivo.</li>
+                            <li>Variedad por subgrupos.</li>
+                            <li>Apoyo visual con vídeos.</li>
+                        </ul>
+                    </article>
+                    <article class="story-card fade-in">
+                        <div class="story-icon">03</div>
+                        <h3>Completa y progresa</h3>
+                        <p>Marca la rutina como completada, gana puntos y consulta el historial desde tu panel.</p>
+                        <ul>
+                            <li>Dashboard personal.</li>
+                            <li>Favoritos reutilizables.</li>
+                            <li>Gamificación con recompensas.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="showcase-grid fade-in">
+                    <div class="showcase-copy">
+                        <p class="section-tag">Flujo de entrenamiento</p>
+                        <h2>Del objetivo a la rutina en segundos.</h2>
+                        <p class="showcase-body-text">El usuario configura su sesión, revisa los ejercicios, marca
+                            favoritos, completa la rutina y ve cómo se actualizan sus puntos.</p>
+                        <div class="showcase-list">
+                            <span>Rutinas por objetivo</span>
+                            <span>Vídeos integrados</span>
+                            <span>Favoritos personales</span>
+                            <span>Historial de puntos</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-preview-card">
+                        <div class="dash-preview-head">
+                            <div>
+                                <span>Dashboard</span>
+                                <strong>Resumen semanal</strong>
+                            </div>
+                            <span class="status-badge">Activo</span>
+                        </div>
+                        <div class="dash-preview-stats">
+                            <div><strong>6</strong><span>rutinas</span></div>
+                            <div><strong>480</strong><span>puntos</span></div>
+                            <div><strong>18</strong><span>ejercicios</span></div>
+                        </div>
+                        <div class="activity-bars" aria-hidden="true">
+                            <span style="height:42%"></span>
+                            <span style="height:72%"></span>
+                            <span style="height:55%"></span>
+                            <span style="height:88%"></span>
+                            <span style="height:64%"></span>
+                            <span style="height:96%"></span>
+                            <span style="height:76%"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="pricing">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <p class="section-tag">Planes</p>
+                    <h2>Dos formas sencillas de empezar y mantener constancia.</h2>
+                    <p>Menos opciones, mejor decisión: crea tu cuenta, genera una rutina y vuelve al panel para seguir
+                        progresando.</p>
+                </div>
+
+                <div class="plan-grid plan-grid-duo fade-in">
+                    <article class="plan-card">
+                        <p class="plan-name">Gratis</p>
+                        <h3>Gratis</h3>
+                        <p>Perfecto para probar el generador y crear primeras sesiones.</p>
+                        <ul>
+                            <li>Rutinas personalizadas</li>
+                            <li>Historial básico</li>
+                            <li>Acceso desde móvil y escritorio</li>
+                        </ul>
+                        <a href="pages/register.html" class="btn btn-outline btn-full">Empezar</a>
+                    </article>
+                    <article class="plan-card plan-featured">
+                        <p class="plan-name">PRO</p>
+                        <h3>Premium</h3>
+                        <p>Para usuarios que quieren favoritos, puntos y seguimiento continuo.</p>
+                        <ul>
+                            <li>Favoritos priorizados</li>
+                            <li>Sistema de puntos</li>
+                            <li>Progreso medible</li>
+                        </ul>
+                        <a href="pages/register.html" class="btn btn-secondary-cta btn-full">Crear cuenta</a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <p class="section-tag">Contacto</p>
+                    <h2>¿Tienes dudas o quieres mejorar tu entrenamiento?</h2>
+                    <p>Escríbenos y te responderemos lo antes posible.</p>
+                </div>
+
+                <div class="contact-grid contact-grid-pro fade-in">
+                    <form class="contact-form contact-form-pro" id="contact-form">
+                        <div class="contact-form-head">
+                            <span>01</span>
+                            <div>
+                                <h3>Cuéntanos qué necesitas</h3>
+                                <p>Incluye tu objetivo, nivel y cualquier duda sobre rutinas para responder con más
+                                    precisión.</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-name">Nombre</label>
+                            <input type="text" id="contact-name" class="form-control" placeholder="Tu nombre"
+                                autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Correo electrónico</label>
+                            <input type="email" id="contact-email" class="form-control" placeholder="tu@email.com"
+                                autocomplete="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Mensaje</label>
+                            <textarea id="contact-message" class="form-control" placeholder="Cuéntanos qué necesitas..."
+                                rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg">Enviar mensaje</button>
+                    </form>
+
+                    <aside class="contact-info contact-info-pro" aria-label="Canales de contacto">
+                        <article class="contact-info-card contact-primary-card">
+                            <span class="contact-card-label">Contacto directo</span>
+                            <h3>Soporte rápido para dudas de entrenamiento.</h3>
+                            <div class="contact-method-list">
+                                <a class="contact-method" href="mailto:brauliopv2h@gmail.com">
+                                    <span>Email</span>
+                                    <strong>brauliopv2h@gmail.com</strong>
+                                </a>
+                                <a class="contact-method" href="mailto:angelhd028@gmail.com">
+                                    <span>Email</span>
+                                    <strong>angelhd028@gmail.com</strong>
+                                </a>
+                                <a class="contact-method" href="https://wa.me/34722852959" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <span>WhatsApp</span>
+                                    <strong>+34 722 852 959</strong>
+                                </a>
+                            </div>
+                        </article>
+                        <article class="contact-info-card contact-note-card">
+                            <span class="contact-card-label">Respuesta</span>
+                            <p>Disponible en horario laboral. Para consultas técnicas, indica navegador, dispositivo y
+                                una captura del error.</p>
+                        </article>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="assets/img/logo-mark.svg" alt="Logotipo de PowerTraining">
+                <div>
+                    <img src="assets/img/wordmark.svg" alt="PowerTraining" class="brand-wordmark-img">
+                    <span>Rutinas inteligentes de gimnasio</span>
+                </div>
+            </div>
+            <p>© 2026 PowerTraining. Generador de rutinas, panel de progreso, favoritos y sistema de puntos.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/pt-3d.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await checkSession();
+            buildNav(user);
+
+            if (user) {
+                const primaryCta = document.getElementById('hero-primary-cta');
+                if (primaryCta) {
+                    primaryCta.href = 'pages/generator.html';
+                    primaryCta.textContent = 'Generar rutina';
+                }
+            }
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+
+            if (!name || !email || !message) {
+                showToast('Por favor, completa todos los campos.', 'error');
+                return;
+            }
+
+            showToast('Mensaje preparado correctamente. Nos pondremos en contacto contigo pronto.', 'success');
+            this.reset();
+        });
+    </script>
+    <script type="module" src="js/page-3d-backgrounds.js"></script>
+    <script src="js/premium-flow.js"></script>
+</body>
+
+</html>

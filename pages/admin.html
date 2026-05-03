@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbfaf7">
+    <meta name="description" content="Panel de administración para gestionar el catálogo de ejercicios de PowerTraining.">
+    <title>Administración de ejercicios — PowerTraining</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pro-theme.css">
+    <link rel="stylesheet" href="../css/clarity-theme.css">
+    <link rel="stylesheet" href="../css/quality-pass.css">
+    <link rel="stylesheet" href="../css/final-polish.css">
+    <link rel="stylesheet" href="../css/page-3d-backgrounds.css">
+    <link rel="stylesheet" href="../css/premium-final-pass.css">
+    <link rel="stylesheet" href="../css/client-ready-fixes.css">
+    <link rel="stylesheet" href="../css/distribution-clean-fix.css">
+    <link rel="stylesheet" href="../css/surgical-final-fix.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+</head>
+<body>
+    <div class="page-content">
+        <div class="container">
+            <div class="page-header fade-in">
+                <p class="page-kicker">Panel de administración</p>
+                <h1>Gestión del catálogo de ejercicios</h1>
+                <p>Alta, edición y eliminación de ejercicios con validaciones de grupo muscular, subgrupo, objetivo, equipamiento y dificultad.</p>
+            </div>
+
+            <div class="admin-layout">
+                <section class="settings-section fade-in">
+                    <div class="settings-row">
+                        <div>
+                            <h3 class="settings-title">Filtros y acciones</h3>
+                            <p class="muted">Localiza ejercicios por texto, grupo muscular, equipamiento y objetivo.</p>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="openCreateModal()">Nuevo ejercicio</button>
+                    </div>
+
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label for="filter-search">Buscar</label>
+                            <input type="text" id="filter-search" class="form-control" placeholder="Nombre o descripción" oninput="loadExercises()">
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-muscle">Grupo muscular</label>
+                            <select id="filter-muscle" class="form-control" onchange="loadExercises()">
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-equipment">Equipamiento</label>
+                            <select id="filter-equipment" class="form-control" onchange="loadExercises()">
+                                <option value="">Todos</option>
+                                <option value="bodyweight">Peso corporal</option>
+                                <option value="dumbbells">Mancuernas</option>
+                                <option value="full_gym">Gimnasio completo</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="table-container fade-in" id="table-container">
+                    <div class="empty-list">Cargando ejercicios...</div>
+                </section>
+
+                <p class="muted" id="exercise-count"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="exercise-modal">
+        <div class="modal-content modal-content-wide">
+            <button class="modal-close" type="button" onclick="closeExerciseModal()">×</button>
+            <p class="modal-eyebrow">Mantenimiento de catálogo</p>
+            <h3 id="modal-title-text" class="modal-title-spaced">Nuevo ejercicio</h3>
+
+            <form id="exercise-form" class="form-grid-stack">
+                <input type="hidden" id="edit-id">
+
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label for="ex-name">Nombre</label>
+                        <input type="text" id="ex-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ex-duration">Duración estimada (min)</label>
+                        <input type="number" id="ex-duration" class="form-control" min="1" max="10" value="3" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ex-description">Descripción</label>
+                    <textarea id="ex-description" class="form-control" rows="4" placeholder="Indicación técnica del ejercicio"></textarea>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label for="ex-muscle-group">Grupo muscular</label>
+                        <select id="ex-muscle-group" class="form-control" required onchange="populateSubgroups()">
+                            <option value="">Seleccionar</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ex-subgroup">Subgrupo</label>
+                        <select id="ex-subgroup" class="form-control">
+                            <option value="">Sin subgrupo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="form-group">
+                        <label for="ex-equipment">Equipamiento</label>
+                        <select id="ex-equipment" class="form-control">
+                            <option value="bodyweight">Peso corporal</option>
+                            <option value="dumbbells">Mancuernas</option>
+                            <option value="full_gym" selected>Gimnasio completo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ex-objective">Objetivo</label>
+                        <select id="ex-objective" class="form-control">
+                            <option value="hypertrophy">Hipertrofia</option>
+                            <option value="endurance">Resistencia</option>
+                            <option value="fat_loss">Pérdida de grasa</option>
+                            <option value="strength">Ganancia de fuerza</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ex-difficulty">Dificultad</label>
+                        <select id="ex-difficulty" class="form-control">
+                            <option value="beginner">Principiante</option>
+                            <option value="intermediate" selected>Intermedio</option>
+                            <option value="advanced">Avanzado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label for="ex-video">URL del vídeo</label>
+                        <input type="url" id="ex-video" class="form-control" placeholder="https://www.youtube.com/embed/...">
+                    </div>
+                    <div class="form-group">
+                        <label for="ex-image">URL de imagen (opcional)</label>
+                        <input type="url" id="ex-image" class="form-control" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="actions-row">
+                    <button type="button" class="btn btn-outline" onclick="closeExerciseModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="save-btn">Guardar ejercicio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script>
+        let currentUser = null;
+        let muscleGroups = [];
+        let muscleSubgroups = {};
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            currentUser = await checkSession();
+            if (!currentUser || currentUser.role !== 'admin') {
+                redirectTo('pages/dashboard.html');
+                return;
+            }
+
+            buildNav(currentUser, 'admin');
+            await loadCatalog();
+            await loadExercises();
+        });
+
+        async function loadCatalog() {
+            const data = await apiRequest('catalog/options.php');
+            muscleGroups = data.muscle_groups || [];
+            muscleSubgroups = {};
+
+            muscleGroups.forEach((group) => {
+                muscleSubgroups[group.id] = group.subgroups || [];
+            });
+
+            const filterSelect = document.getElementById('filter-muscle');
+            const formSelect = document.getElementById('ex-muscle-group');
+            filterSelect.innerHTML = '<option value="">Todos</option>';
+            formSelect.innerHTML = '<option value="">Seleccionar</option>';
+
+            muscleGroups.forEach((group) => {
+                filterSelect.innerHTML += `<option value="${group.id}">${group.name}</option>`;
+                formSelect.innerHTML += `<option value="${group.id}">${group.name}</option>`;
+            });
+        }
+
+        function populateSubgroups(selectedValue = '') {
+            const groupId = parseInt(document.getElementById('ex-muscle-group').value, 10) || 0;
+            const subgroupSelect = document.getElementById('ex-subgroup');
+            subgroupSelect.innerHTML = '<option value="">Sin subgrupo</option>';
+
+            (muscleSubgroups[groupId] || []).forEach((subgroup) => {
+                subgroupSelect.innerHTML += `<option value="${subgroup.id}">${subgroup.name}</option>`;
+            });
+
+            if (selectedValue) {
+                subgroupSelect.value = String(selectedValue);
+            }
+        }
+
+        async function loadExercises() {
+            const search = document.getElementById('filter-search').value.trim();
+            const muscleId = document.getElementById('filter-muscle').value;
+            const equipment = document.getElementById('filter-equipment').value;
+
+            const params = new URLSearchParams();
+            if (search) params.append('search', search);
+            if (muscleId) params.append('muscle_group_id', muscleId);
+            if (equipment) params.append('equipment', equipment);
+
+            try {
+                const endpoint = params.toString() ? `exercises/list.php?${params.toString()}` : 'exercises/list.php';
+                const data = await apiRequest(endpoint);
+                renderTable(data.exercises || []);
+            } catch (error) {
+                showToast('No se han podido cargar los ejercicios: ' + error.message, 'error');
+            }
+        }
+
+        function renderTable(exercises) {
+            const container = document.getElementById('table-container');
+            document.getElementById('exercise-count').textContent = `${exercises.length} ejercicios encontrados.`;
+
+            if (!exercises.length) {
+                container.innerHTML = '<div class="empty-list">No se han encontrado ejercicios con los filtros aplicados.</div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Grupo</th>
+                            <th>Equipamiento</th>
+                            <th>Objetivo</th>
+                            <th>Dificultad</th>
+                            <th>Duración</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${exercises.map((exercise) => `
+                            <tr>
+                                <td>${exercise.id}</td>
+                                <td>
+                                    <strong>${exercise.name}</strong>
+                                    <div class="fav-meta">${exercise.muscle_subgroup_name || 'Sin subgrupo'}</div>
+                                </td>
+                                <td>${exercise.muscle_group_name || '-'}</td>
+                                <td>${EQUIPMENT_LABELS[exercise.equipment_type] || exercise.equipment_type}</td>
+                                <td>${OBJECTIVE_LABELS[exercise.objective] || exercise.objective}</td>
+                                <td><span class="badge ${exercise.difficulty === 'beginner' ? 'badge-success' : exercise.difficulty === 'advanced' ? 'badge-danger' : 'badge-warning'}">${DIFFICULTY_LABELS[exercise.difficulty] || exercise.difficulty}</span></td>
+                                <td>${exercise.duration_minutes} min</td>
+                                <td class="actions">
+                                    ${exercise.video_url ? `<button type="button" class="video-btn" onclick="openVideoModal('${exercise.video_url}', '${exercise.name.replace(/'/g, "\\'")}')" title="Ver vídeo">▶</button>` : ''}
+                                    <button type="button" class="btn btn-outline btn-sm" onclick='editExercise(${JSON.stringify(exercise).replace(/'/g, "&#39;")})'>Editar</button>
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteExercise(${exercise.id}, '${exercise.name.replace(/'/g, "\\'")}')">Eliminar</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function openCreateModal() {
+            document.getElementById('modal-title-text').textContent = 'Nuevo ejercicio';
+            document.getElementById('exercise-form').reset();
+            document.getElementById('edit-id').value = '';
+            document.getElementById('ex-duration').value = 3;
+            populateSubgroups();
+            document.getElementById('exercise-modal').classList.add('show');
+        }
+
+        function editExercise(exercise) {
+            document.getElementById('modal-title-text').textContent = 'Editar ejercicio';
+            document.getElementById('edit-id').value = exercise.id;
+            document.getElementById('ex-name').value = exercise.name;
+            document.getElementById('ex-description').value = exercise.description || '';
+            document.getElementById('ex-muscle-group').value = exercise.muscle_group_id;
+            populateSubgroups(exercise.muscle_subgroup_id || '');
+            document.getElementById('ex-equipment').value = exercise.equipment_type;
+            document.getElementById('ex-objective').value = exercise.objective;
+            document.getElementById('ex-difficulty').value = exercise.difficulty;
+            document.getElementById('ex-duration').value = exercise.duration_minutes;
+            document.getElementById('ex-video').value = exercise.video_url || '';
+            document.getElementById('ex-image').value = exercise.image_url || '';
+            document.getElementById('exercise-modal').classList.add('show');
+        }
+
+        function closeExerciseModal() {
+            document.getElementById('exercise-modal').classList.remove('show');
+        }
+
+        document.getElementById('exercise-form').addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const payload = {
+                name: document.getElementById('ex-name').value,
+                description: document.getElementById('ex-description').value,
+                muscle_group_id: parseInt(document.getElementById('ex-muscle-group').value, 10),
+                muscle_subgroup_id: document.getElementById('ex-subgroup').value ? parseInt(document.getElementById('ex-subgroup').value, 10) : null,
+                equipment_type: document.getElementById('ex-equipment').value,
+                objective: document.getElementById('ex-objective').value,
+                difficulty: document.getElementById('ex-difficulty').value,
+                duration_minutes: parseInt(document.getElementById('ex-duration').value, 10),
+                video_url: document.getElementById('ex-video').value || null,
+                image_url: document.getElementById('ex-image').value || null
+            };
+
+            const editId = document.getElementById('edit-id').value;
+            const endpoint = editId ? 'exercises/update.php' : 'exercises/create.php';
+            if (editId) {
+                payload.id = parseInt(editId, 10);
+            }
+
+            try {
+                const response = await apiRequest(endpoint, 'POST', payload);
+                showToast(response.message, 'success');
+                closeExerciseModal();
+                await loadExercises();
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        });
+
+        async function deleteExercise(id, name) {
+            const confirmed = await showConfirmModal(`¿Eliminar el ejercicio “${name}”?`);
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+                const data = await apiRequest('exercises/delete.php', 'POST', { id });
+                showToast(data.message, 'success');
+                await loadExercises();
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+    </script>
+    <script type="module" src="../js/page-3d-backgrounds.js"></script>
+    <script src="../js/premium-flow.js"></script>
+</body>
+</html>

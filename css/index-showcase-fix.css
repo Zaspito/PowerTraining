@@ -1,0 +1,55 @@
+/* Corrección específica del bloque "Experiencia premium" en index.html.
+   Fuerza contraste real sobre tema claro y distribución 2x2 en escritorio. */
+
+body .showcase-grid .showcase-copy > p:not(.section-tag),
+body .showcase-copy .showcase-body-text {
+    color: #3f4550 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-shadow: none !important;
+    font-weight: 500 !important;
+}
+
+body .showcase-grid .showcase-copy .showcase-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.85rem !important;
+    max-width: 620px !important;
+    width: 100% !important;
+    margin-top: 1.7rem !important;
+    align-items: stretch !important;
+}
+
+body .showcase-grid .showcase-copy .showcase-list > span {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0.55rem !important;
+    color: #111317 !important;
+    background: #ffffff !important;
+    border: 1px solid #e3d9ce !important;
+    border-radius: 999px !important;
+    padding: 0.78rem 1rem !important;
+    box-shadow: 0 12px 28px rgba(17, 19, 23, 0.07) !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    white-space: nowrap !important;
+}
+
+body .showcase-grid .showcase-copy .showcase-list > span::before {
+    color: #a5161f !important;
+    flex: 0 0 auto !important;
+}
+
+@media (max-width: 680px) {
+    body .showcase-grid .showcase-copy .showcase-list {
+        grid-template-columns: 1fr !important;
+        max-width: 100% !important;
+    }
+
+    body .showcase-grid .showcase-copy .showcase-list > span {
+        white-space: normal !important;
+    }
+}

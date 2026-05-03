@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbfaf7">
+    <meta name="description" content="Resumen de actividad, rutinas recientes, puntos y estado de la suscripción en PowerTraining.">
+    <title>Dashboard — PowerTraining</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pro-theme.css">
+    <link rel="stylesheet" href="../css/clarity-theme.css">
+    <link rel="stylesheet" href="../css/quality-pass.css">
+    <link rel="stylesheet" href="../css/final-polish.css">
+    <link rel="stylesheet" href="../css/page-3d-backgrounds.css">
+    <link rel="stylesheet" href="../css/premium-final-pass.css">
+    <link rel="stylesheet" href="../css/client-ready-fixes.css">
+    <link rel="stylesheet" href="../css/distribution-clean-fix.css">
+    <link rel="stylesheet" href="../css/surgical-final-fix.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+</head>
+<body>
+    <div class="page-content">
+        <div class="container">
+            <div class="dashboard-layout">
+                <section class="dashboard-hero fade-in">
+                    <div>
+                        <p class="hero-tag">Panel de control</p>
+                        <h1 class="dash-greeting" id="welcome-msg">Cargando resumen...</h1>
+                        <p class="dash-sub" id="sub-msg">Preparando tus estadísticas y rutinas recientes.</p>
+                    </div>
+                    <div class="dash-actions">
+                        <a href="generator.html" class="btn btn-primary">Nueva rutina</a>
+                        <a href="favorites.html" class="btn btn-outline">Ver favoritos</a>
+                    </div>
+                </section>
+
+                <section class="stats-grid fade-in" id="stats-grid"></section>
+
+
+
+                <section class="dash-section fade-in">
+                    <div class="dash-section-header">
+                        <div>
+                            <h2>Rutinas recientes</h2>
+                            <p class="muted">Consulta las últimas sesiones generadas y continúa tu progreso.</p>
+                        </div>
+                        <a href="generator.html" class="link-accent">Generar nueva</a>
+                    </div>
+                    <div id="routines-list"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script>
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            currentUser = await checkSession();
+            if (!currentUser) {
+                redirectTo('pages/login.html');
+                return;
+            }
+
+            buildNav(currentUser, 'dashboard');
+            await loadDashboard();
+        });
+
+        async function loadDashboard() {
+            document.getElementById('welcome-msg').textContent = `Hola, ${currentUser.username}.`;
+            document.getElementById('sub-msg').textContent = 'Aquí tienes una visión general de tu actividad reciente.';
+
+            try {
+                const [profileData, routinesData] = await Promise.all([
+                    apiRequest('users/profile.php'),
+                    apiRequest('routines/history.php')
+                ]);
+
+                renderStats(profileData.user);
+                renderRoutines(routinesData.routines || []);
+            } catch (error) {
+                showToast('No se ha podido cargar el dashboard: ' + error.message, 'error');
+            }
+        }
+
+        function renderStats(user) {
+            const stats = [
+                { label: 'Puntos acumulados', value: user.points || 0, detail: 'Saldo disponible para canjes' },
+                { label: 'Rutinas generadas', value: user.total_routines || 0, detail: 'Sesiones creadas en la cuenta' },
+                { label: 'Rutinas completadas', value: user.completed_routines || 0, detail: 'Entrenamientos marcados como finalizados' },
+                { label: 'Favoritos', value: user.total_favorites || 0, detail: 'Ejercicios con prioridad de aparición' }
+            ];
+
+            document.getElementById('stats-grid').innerHTML = stats.map((stat) => `
+                <article class="stat-card">
+                    <strong>${stat.value}</strong>
+                    <span>${stat.label}</span>
+                    <small>${stat.detail}</small>
+                </article>
+            `).join('');
+        }
+
+
+
+        function renderRoutines(routines) {
+            const container = document.getElementById('routines-list');
+            if (!routines.length) {
+                container.innerHTML = `
+                    <div class="empty-list empty-list-pro">
+                        <h3>Aún no hay rutinas recientes</h3>
+                        <p>Genera tu primera sesión y la verás aquí con duración, objetivo, músculos y estado.</p>
+                        <a href="generator.html" class="btn btn-primary btn-sm">Crear primera sesión</a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `<div class="routine-cards-grid">${routines.slice(0, 8).map((routine, index) => {
+                const points = Number(routine.points_earned || 0);
+                const isCompleted = Boolean(routine.completed);
+                const statusClass = isCompleted ? (points > 0 ? 'routine-status-done' : 'routine-status-limited') : 'routine-status-pending';
+                const statusText = isCompleted ? (points > 0 ? `+${points} pts` : 'Completada · 0 pts') : 'Pendiente';
+                const objective = OBJECTIVE_LABELS[routine.objective] || routine.objective || 'Objetivo';
+                const equipment = EQUIPMENT_LABELS[routine.equipment] || routine.equipment || 'Equipamiento';
+                const muscles = routine.muscle_groups || 'Cuerpo completo';
+                const exerciseCount = Array.isArray(routine.exercises) ? routine.exercises.length : 0;
+                const href = `routine.html?id=${encodeURIComponent(routine.id)}`;
+
+                return `
+                    <a class="routine-card recent-routine-card" href="${href}">
+                        <div class="routine-card-top">
+                            <span class="routine-number">${String(index + 1).padStart(2, '0')}</span>
+                            <span class="routine-status ${statusClass}">${escapeHtml(statusText)}</span>
+                        </div>
+                        <div class="routine-card-main">
+                            <h3>${escapeHtml(routine.name)}</h3>
+                            <p>${escapeHtml(muscles)}</p>
+                        </div>
+                        <div class="routine-card-meta" aria-label="Detalles de la rutina">
+                            <span>${escapeHtml(formatDate(routine.created_at))}</span>
+                            <span>${Number(routine.duration || 0)} min</span>
+                            <span>${exerciseCount} ejercicios</span>
+                        </div>
+                        <div class="routine-card-footer">
+                            <span>${escapeHtml(objective)}</span>
+                            <small>${escapeHtml(equipment)}</small>
+                            <strong>Ver rutina</strong>
+                        </div>
+                    </a>
+                `;
+            }).join('')}</div>`;
+        }
+
+        async function redeemPoints() {
+            const confirmed = await showConfirmModal('¿Quieres canjear 1000 puntos por una rutina extra?');
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+                const data = await apiRequest('points/redeem.php', 'POST');
+                showToast(data.message, 'success');
+                setTimeout(() => window.location.reload(), 700);
+            } catch (error) {
+                showToast(error.message, 'error');
+            }
+        }
+    </script>
+    <script type="module" src="../js/page-3d-backgrounds.js"></script>
+    <script src="../js/premium-flow.js"></script>
+</body>
+</html>

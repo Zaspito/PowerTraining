@@ -1,0 +1,395 @@
+/* Correcciones finales para entrega comercial: menos bloques encajonados, logo completo, historial con padding y modales siempre visibles. */
+
+:root {
+    --client-red: #b1121b;
+    --client-red-dark: #8f0f17;
+    --client-ink: #101216;
+    --client-muted: #4d5561;
+    --client-line: rgba(16, 18, 22, 0.12);
+    --client-line-strong: rgba(16, 18, 22, 0.18);
+}
+
+.logo-wordmark,
+.brand-wordmark-img {
+    width: clamp(190px, 18vw, 260px) !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    overflow: visible !important;
+    transform: translateY(1px) !important;
+}
+
+.nav-logo {
+    min-width: clamp(244px, 22vw, 318px) !important;
+    overflow: visible !important;
+    padding-right: .45rem !important;
+}
+
+.nav-container,
+.auth-brand,
+.footer-brand,
+.auth-brand-text,
+.footer-brand > div {
+    overflow: visible !important;
+}
+
+.auth-brand .brand-wordmark-img,
+.footer-brand .brand-wordmark-img {
+    width: clamp(220px, 24vw, 320px) !important;
+}
+
+.auth-brand-back .brand-wordmark-img {
+    width: clamp(190px, 21vw, 250px) !important;
+}
+
+/* Landing: apariencia menos encajonada, más editorial y vendible. */
+.metric-row {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    margin-top: clamp(2.2rem, 5vw, 4.5rem) !important;
+    border-top: 1px solid var(--client-line) !important;
+    border-bottom: 1px solid var(--client-line) !important;
+}
+
+.metric-card {
+    background: transparent !important;
+    border: 0 !important;
+    border-right: 1px solid var(--client-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: clamp(1.1rem, 2.2vw, 1.65rem) clamp(.8rem, 2vw, 1.4rem) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.metric-card:last-child {
+    border-right: 0 !important;
+}
+
+.metric-card strong {
+    font-size: clamp(1rem, 1.3vw, 1.2rem) !important;
+    letter-spacing: -.025em !important;
+}
+
+.metric-card span {
+    color: var(--client-muted) !important;
+    line-height: 1.55 !important;
+}
+
+.feature-grid .feature-card,
+.story-grid .story-card {
+    box-shadow: none !important;
+    background: rgba(255, 255, 255, .54) !important;
+    border-color: rgba(16, 18, 22, .10) !important;
+}
+
+.showcase-grid {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: clamp(1rem, 3vw, 2rem) 0 !important;
+    align-items: center !important;
+}
+
+.showcase-copy {
+    max-width: 660px !important;
+}
+
+.showcase-copy h2 {
+    letter-spacing: -.055em !important;
+}
+
+.showcase-body-text {
+    color: var(--client-muted) !important;
+    font-size: clamp(1rem, 1.3vw, 1.12rem) !important;
+    line-height: 1.68 !important;
+}
+
+.showcase-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: .75rem !important;
+    max-width: 520px !important;
+}
+
+.showcase-list span {
+    background: transparent !important;
+    border: 1px solid var(--client-line) !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    color: var(--client-ink) !important;
+    padding: .78rem 1rem !important;
+}
+
+/* Historial de puntos: padding real y filas legibles sin parecer cajas sueltas. */
+.points-history-section {
+    padding: clamp(1.45rem, 2.7vw, 2.15rem) !important;
+}
+
+.points-history-section > div:first-child {
+    margin-bottom: .6rem !important;
+}
+
+#points-history {
+    display: grid !important;
+    gap: 0 !important;
+    width: 100% !important;
+    padding: .25rem 0 .1rem !important;
+    margin-top: .4rem !important;
+}
+
+.points-history-section .history-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: clamp(.85rem, 2vw, 1.25rem) !important;
+    padding: 1.05rem .25rem !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--client-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.points-history-section .history-row:last-child {
+    border-bottom: 0 !important;
+}
+
+.points-history-section .history-reason {
+    color: var(--client-ink) !important;
+    line-height: 1.28 !important;
+    overflow-wrap: anywhere !important;
+}
+
+.points-history-section .history-date {
+    color: var(--client-muted) !important;
+    margin-top: .32rem !important;
+}
+
+.points-history-section .tag {
+    justify-self: end !important;
+    white-space: nowrap !important;
+}
+
+.points-history-section .empty-list {
+    margin-top: .6rem !important;
+    padding: 1rem 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Modales y avisos: siempre centrados en viewport, nunca al final del documento. */
+.modal-overlay,
+.loading-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9998 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 100dvh !important;
+    padding: clamp(1rem, 3vw, 2rem) !important;
+    background: rgba(16, 18, 22, .42) !important;
+    backdrop-filter: blur(14px) saturate(1.05) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(1.05) !important;
+}
+
+.modal-overlay.show,
+.loading-overlay.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.modal-content,
+.pt-dialog-card {
+    width: min(100%, 520px) !important;
+    max-height: calc(100dvh - 2rem) !important;
+    overflow: auto !important;
+    padding: clamp(1.35rem, 3vw, 2rem) !important;
+    border-radius: 26px !important;
+    background: rgba(255, 255, 255, .96) !important;
+    border: 1px solid var(--client-line-strong) !important;
+    box-shadow: 0 28px 80px rgba(16, 18, 22, .22) !important;
+    color: var(--client-ink) !important;
+}
+
+.pt-dialog {
+    width: min(calc(100vw - 2rem), 540px) !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--client-ink) !important;
+    overflow: visible !important;
+}
+
+.pt-dialog::backdrop {
+    background: rgba(16, 18, 22, .42) !important;
+    backdrop-filter: blur(14px) saturate(1.05) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(1.05) !important;
+}
+
+.pt-dialog-title {
+    margin: 0 0 .6rem !important;
+    font-size: clamp(1.35rem, 2vw, 1.75rem) !important;
+    letter-spacing: -.045em !important;
+}
+
+.pt-dialog-copy {
+    margin: 0 0 1.35rem !important;
+    color: var(--client-muted) !important;
+    line-height: 1.6 !important;
+}
+
+.pt-dialog-actions {
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: .75rem !important;
+    flex-wrap: wrap !important;
+}
+
+.toast-container {
+    position: fixed !important;
+    top: max(1rem, env(safe-area-inset-top)) !important;
+    right: max(1rem, env(safe-area-inset-right)) !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: min(420px, calc(100vw - 2rem)) !important;
+    z-index: 10000 !important;
+    pointer-events: none !important;
+}
+
+.toast {
+    pointer-events: auto !important;
+}
+
+@media (max-width: 1120px) {
+    .nav-logo {
+        min-width: auto !important;
+    }
+    .logo-wordmark {
+        width: clamp(170px, 23vw, 220px) !important;
+    }
+}
+
+@media (max-width: 860px) {
+    .metric-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .metric-card:nth-child(2) {
+        border-right: 0 !important;
+    }
+    .metric-card:nth-child(n+3) {
+        border-top: 1px solid var(--client-line) !important;
+    }
+    .showcase-list {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 760px) {
+    .logo-wordmark {
+        width: 184px !important;
+    }
+    .brand-wordmark-img {
+        width: 220px !important;
+    }
+    .points-history-section .history-row {
+        grid-template-columns: 1fr !important;
+        align-items: start !important;
+    }
+    .points-history-section .tag {
+        justify-self: start !important;
+    }
+    .pt-dialog-actions,
+    .actions-row {
+        flex-direction: column-reverse !important;
+    }
+    .pt-dialog-actions .btn,
+    .actions-row .btn {
+        width: 100% !important;
+    }
+}
+
+.pt-dialog-card-success {
+    border-color: rgba(23, 107, 67, .22) !important;
+}
+
+.pt-dialog-card-warning {
+    border-color: rgba(138, 90, 0, .24) !important;
+}
+
+.pt-dialog-card-success .pt-dialog-title::before,
+.pt-dialog-card-warning .pt-dialog-title::before,
+.pt-dialog-card-confirm .pt-dialog-title::before {
+    content: "";
+    display: inline-block;
+    width: .78rem;
+    height: .78rem;
+    margin-right: .55rem;
+    border-radius: 999px;
+    vertical-align: .08em;
+    background: var(--client-red);
+    box-shadow: 0 0 0 7px rgba(177, 18, 27, .10);
+}
+
+.pt-dialog-card-success .pt-dialog-title::before {
+    background: #176b43;
+    box-shadow: 0 0 0 7px rgba(23, 107, 67, .10);
+}
+
+.pt-dialog-card-warning .pt-dialog-title::before {
+    background: #8a5a00;
+    box-shadow: 0 0 0 7px rgba(138, 90, 0, .11);
+}
+
+/* Hero sin macro-caja: producto vendido como landing, no como maqueta dentro de un panel. */
+.hero-shell {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: clamp(3.4rem, 8vw, 7rem) 0 clamp(2rem, 5vw, 4rem) !important;
+    overflow: visible !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.hero-pro {
+    padding-top: clamp(6.5rem, 10vw, 8.5rem) !important;
+}
+
+.hero-copy {
+    max-width: 720px !important;
+}
+
+.hero-copy .hero-tag,
+.section-tag,
+.page-kicker {
+    background: rgba(177, 18, 27, .075) !important;
+    color: var(--client-red-dark) !important;
+    border-color: rgba(177, 18, 27, .20) !important;
+}
+
+.hero-desc {
+    max-width: 700px !important;
+}
+
+.three-hero-wrap {
+    overflow: visible !important;
+}
+
+.hero-preview,
+.hero-3d-panel {
+    background: rgba(255,255,255,.82) !important;
+    box-shadow: 0 28px 80px rgba(16, 18, 22, .13) !important;
+}
+
+@media (max-width: 1120px) {
+    .hero-shell {
+        padding-top: clamp(2.4rem, 6vw, 4rem) !important;
+    }
+}

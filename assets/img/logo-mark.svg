@@ -1,0 +1,11 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">PowerTraining</title>
+  <desc id="desc">Logotipo premium de PowerTraining</desc>
+  <rect width="128" height="128" rx="34" fill="#111317"/>
+  <rect x="2" y="2" width="124" height="124" rx="32" stroke="#E6E2DA" stroke-opacity="0.95" stroke-width="4"/>
+  <path d="M29 81V32h31.2c12.9 0 21.2 7.4 21.2 18.9C81.4 62.5 73 70 60.2 70H44.2V81H29Zm15.2-23.7h13.1c5 0 8.2-2.4 8.2-6.2 0-3.8-3.2-6.2-8.2-6.2H44.2v12.4Z" fill="#F7F3EA"/>
+  <path d="M77.4 96V45.5H62.1V32h48.4v13.5H94.9V96H77.4Z" fill="#F7F3EA"/>
+  <path d="M24 94.5C47.5 91 65.8 80.5 78.8 63" stroke="#C1121F" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M96 24h10l-6.4 16H89.7L96 24Z" fill="#C1121F"/>
+  <path d="M100.6 24h10L104.2 40h-10l6.4-16Z" fill="#F7F3EA" opacity="0.95"/>
+</svg>

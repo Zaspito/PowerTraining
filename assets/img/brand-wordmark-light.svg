@@ -1,0 +1,19 @@
+<svg width="620" height="112" viewBox="0 0 620 112" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wmTitle wmDesc">
+  <title id="wmTitle">PowerTraining</title>
+  <desc id="wmDesc">Wordmark de PowerTraining</desc>
+  <defs>
+    <linearGradient id="red" x1="250" y1="18" x2="590" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D71920"/>
+      <stop offset="1" stop-color="#8F0F17"/>
+    </linearGradient>
+    <filter id="softShadow" x="-8%" y="-28%" width="118%" height="168%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#101216" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <g filter="url(#softShadow)" transform="skewX(-7)">
+    <text x="20" y="70" fill="#101216" font-family="Arial Black, Impact, Haettenschweiler, Inter, sans-serif" font-size="54" font-weight="900" letter-spacing="-1.2">POWER</text>
+    <path d="M203 22h14l-32 64h-14l32-64Z" fill="#101216"/>
+    <path d="M222 22h14l-32 64h-14l32-64Z" fill="#D71920"/>
+    <text x="258" y="70" fill="url(#red)" font-family="Arial Black, Impact, Haettenschweiler, Inter, sans-serif" font-size="54" font-weight="900" letter-spacing="-1.05">TRAINING</text>
+  </g>
+</svg>

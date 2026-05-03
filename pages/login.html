@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbfaf7">
+    <meta name="description" content="Accede a PowerTraining para consultar tus rutinas, tus favoritos y tu progreso de entrenamiento.">
+    <title>Iniciar sesión — PowerTraining</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pro-theme.css">
+    <link rel="stylesheet" href="../css/clarity-theme.css">
+    <link rel="stylesheet" href="../css/quality-pass.css">
+    <link rel="stylesheet" href="../css/final-polish.css">
+    <link rel="stylesheet" href="../css/page-3d-backgrounds.css">
+    <link rel="stylesheet" href="../css/premium-final-pass.css">
+    <link rel="stylesheet" href="../css/client-ready-fixes.css">
+    <link rel="stylesheet" href="../css/distribution-clean-fix.css">
+    <link rel="stylesheet" href="../css/surgical-final-fix.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/logo-mark.svg">
+</head>
+<body>
+    <main class="auth-page">
+        <div class="auth-layout">
+            <section class="auth-showcase fade-in">
+                <div>
+                    <div class="auth-brand">
+                        <img src="../assets/img/logo-mark.svg" alt="Logotipo de PowerTraining">
+                        <div class="auth-brand-text">
+                            <img src="../assets/img/wordmark.svg" alt="PowerTraining" class="brand-wordmark-img">
+                            <span>Fitness planner</span>
+                        </div>
+                    </div>
+                    <p class="hero-tag auth-tag-spacing">Acceso a tu espacio personal</p>
+                    <h1>Retoma tu entrenamiento justo donde lo dejaste.</h1>
+                    <p class="auth-copy-spacing">Consulta el historial de rutinas, gestiona favoritos y sigue acumulando puntos con una experiencia preparada para móvil y escritorio.</p>
+                </div>
+
+                <div class="auth-metrics">
+                    <div class="auth-metric">
+                        <strong>Historial</strong>
+                        <span>completo</span>
+                    </div>
+                    <div class="auth-metric">
+                        <strong>80+</strong>
+                        <span>ejercicios con vídeo</span>
+                    </div>
+                    <div class="auth-metric">
+                        <strong>24/7</strong>
+                        <span>acceso al historial</span>
+                    </div>
+                </div>
+
+                <ul class="auth-benefits">
+                    <li><span>✓</span><div><strong>Generación personalizada</strong><br>La rutina se adapta al objetivo, al tiempo disponible y al material seleccionado.</div></li>
+                    <li><span>✓</span><div><strong>Gamificación útil</strong><br>Los puntos y el control de recuperación refuerzan hábitos más saludables.</div></li>
+                    <li><span>✓</span><div><strong>Historial completo</strong><br>Consulta todas tus rutinas anteriores, tus puntos acumulados y tu evolución.</div></li>
+                </ul>
+            </section>
+
+            <section class="auth-card fade-in">
+                <a href="../index.html" class="auth-brand auth-brand-back">
+                    <img src="../assets/img/logo-mark.svg" alt="Logotipo de PowerTraining">
+                    <div class="auth-brand-text">
+                        <img src="../assets/img/wordmark.svg" alt="PowerTraining" class="brand-wordmark-img">
+                        <span>Volver a inicio</span>
+                    </div>
+                </a>
+
+                <div class="page-header page-header-spaced">
+                    <h2>Iniciar sesión</h2>
+                    <p>Introduce tus credenciales para acceder a tus rutinas y a tu progreso.</p>
+                </div>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" class="form-control" placeholder="tu@email.com" autocomplete="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" class="form-control" placeholder="Tu contraseña" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg btn-full" id="login-btn">Entrar</button>
+                </form>
+
+                <p class="auth-footer">¿Todavía no tienes cuenta? <a href="register.html">Crear cuenta</a></p>
+            </section>
+        </div>
+    </main>
+
+    <script src="../js/app.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const button = document.getElementById('login-btn');
+            button.disabled = true;
+            button.innerHTML = '<span class="loading-spinner"></span> Accediendo...';
+
+            try {
+                const data = await apiRequest('auth/login.php', 'POST', {
+                    email: document.getElementById('email').value,
+                    password: document.getElementById('password').value
+                });
+
+                showToast(`Bienvenido, ${data.user.username}.`, 'success');
+                setTimeout(() => redirectTo('pages/dashboard.html'), 450);
+            } catch (error) {
+                showToast(error.message, 'error');
+                button.disabled = false;
+                button.textContent = 'Entrar';
+            }
+        });
+
+        checkSession().then((user) => {
+            if (user) {
+                redirectTo('pages/dashboard.html');
+            }
+        });
+    </script>
+    <script type="module" src="../js/page-3d-backgrounds.js"></script>
+    <script src="../js/premium-flow.js"></script>
+</body>
+</html>

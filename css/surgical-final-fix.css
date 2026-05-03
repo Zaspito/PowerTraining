@@ -1,0 +1,290 @@
+/* Fix quirurgico final solicitado: perfil compacto, auth sin cajas en wordmark y pricing limpio. */
+
+:root {
+    --pt-fix-ink: #101216;
+    --pt-fix-muted: #4d5561;
+    --pt-fix-border: rgba(16,18,22,.13);
+    --pt-fix-red: #b1121b;
+}
+
+/* AUTH: quitar cualquier caja, fondo, borde o sombra alrededor del logo/wordmark. */
+.auth-page .auth-brand,
+.auth-page .auth-brand:link,
+.auth-page .auth-brand:visited,
+.auth-page .auth-brand:hover,
+.auth-page .auth-brand:focus,
+.auth-page .auth-brand.auth-brand-back,
+.auth-page .auth-showcase .auth-brand,
+.auth-page .auth-card .auth-brand,
+.auth-page .auth-brand-text,
+.auth-page .auth-brand-text:hover,
+.auth-page .auth-brand-text:focus,
+.auth-page .brand-wordmark-img,
+.auth-page .auth-brand .brand-wordmark-img,
+.auth-page .auth-brand-back .brand-wordmark-img {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin-inline: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: visible !important;
+}
+
+.auth-page .auth-brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    max-width: none !important;
+    gap: .78rem !important;
+}
+
+.auth-page .auth-brand img:not(.brand-wordmark-img) {
+    width: 48px !important;
+    height: 48px !important;
+    flex: 0 0 48px !important;
+}
+
+.auth-page .brand-wordmark-img {
+    display: block !important;
+    width: clamp(210px, 20vw, 300px) !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+}
+
+.auth-page .auth-brand-text {
+    display: grid !important;
+    gap: .25rem !important;
+    min-width: max-content !important;
+}
+
+.auth-page .auth-brand-text span {
+    color: var(--pt-fix-muted) !important;
+    font-size: .72rem !important;
+    letter-spacing: .11em !important;
+    line-height: 1 !important;
+}
+
+.auth-page .auth-brand.auth-brand-back {
+    margin-bottom: clamp(1.1rem, 2.4vw, 1.8rem) !important;
+}
+
+/* PROFILE: reducir separacion entre cajas, eliminar botones gigantes y compactar tarjetas laterales. */
+.profile-layout {
+    grid-template-columns: minmax(0, 1.18fr) minmax(330px, .72fr) !important;
+    gap: clamp(.85rem, 1.55vw, 1.25rem) !important;
+    align-items: start !important;
+}
+
+.profile-stack,
+.profile-side {
+    display: grid !important;
+    gap: clamp(.85rem, 1.55vw, 1.15rem) !important;
+    align-content: start !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+}
+
+.profile-layout .settings-section {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: clamp(1.18rem, 2.2vw, 1.65rem) !important;
+    display: block !important;
+    gap: 0 !important;
+    border-radius: 24px !important;
+    transform: none !important;
+}
+
+.profile-layout .settings-section:hover,
+.profile-layout .settings-section:focus-within {
+    transform: none !important;
+}
+
+.profile-side .settings-section {
+    display: grid !important;
+    gap: 1rem !important;
+}
+
+.profile-side .settings-section > div:first-child,
+.profile-side #subscription-info,
+.profile-side .summary-block {
+    margin: 0 !important;
+}
+
+.profile-side .summary-block {
+    min-height: 0 !important;
+    padding: 1rem 1.1rem !important;
+    border-radius: 18px !important;
+    background: rgba(255,255,255,.74) !important;
+    border: 1px solid var(--pt-fix-border) !important;
+    box-shadow: none !important;
+}
+
+.profile-side .settings-row {
+    align-items: center !important;
+    gap: 1rem !important;
+}
+
+#upgrade-btn,
+#redeem-btn,
+.profile-side .btn,
+.profile-side .btn-outline,
+.profile-side .btn-primary {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 280px !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    padding: 0 1.3rem !important;
+    margin: .2rem 0 0 !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: start !important;
+    justify-self: start !important;
+    font-size: .94rem !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+}
+
+#upgrade-btn:hover,
+#redeem-btn:hover {
+    transform: none !important;
+}
+
+#redeem-btn {
+    max-width: 250px !important;
+}
+
+.points-badge {
+    width: 68px !important;
+    min-width: 68px !important;
+    height: 58px !important;
+    border-radius: 20px !important;
+    font-size: clamp(1.5rem, 2.4vw, 2rem) !important;
+}
+
+#profile-form .btn[type="submit"] {
+    width: auto !important;
+    min-width: 210px !important;
+    max-width: 300px !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    padding-inline: 1.35rem !important;
+    margin-top: .2rem !important;
+    justify-self: start !important;
+}
+
+.points-history-section {
+    padding: clamp(1.2rem, 2.1vw, 1.65rem) !important;
+}
+
+.points-history-section .history-row {
+    padding: .92rem 0 !important;
+}
+
+/* HOME pricing: eliminar recomendado y dejar solo el chip PRO sin banda. */
+.plan-featured::before,
+.plan-featured::after,
+.plan-card::before,
+.plan-card::after,
+.plan-badge,
+.plan-card .plan-badge,
+.plan-featured .plan-badge {
+    display: none !important;
+    content: none !important;
+    opacity: 0 !important;
+}
+
+.plan-card .plan-name,
+.plan-featured .plan-name {
+    display: inline-flex !important;
+    width: max-content !important;
+    max-width: max-content !important;
+    min-height: 0 !important;
+    padding: .44rem .78rem !important;
+    margin: 0 0 .2rem 0 !important;
+    line-height: 1 !important;
+    border-radius: 999px !important;
+    background: rgba(177,18,27,.09) !important;
+    border: 1px solid rgba(177,18,27,.18) !important;
+    color: var(--pt-fix-red) !important;
+    box-shadow: none !important;
+}
+
+.plan-card .btn,
+.plan-card .btn-full {
+    width: auto !important;
+    max-width: 260px !important;
+    align-self: start !important;
+    justify-self: start !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    padding: 0 1.35rem !important;
+    margin-top: auto !important;
+}
+
+/* Evitar que la home principal tenga una capa gris o hover pesado encima. */
+body.home-page .hero-shell,
+body.home-page .hero-shell:hover,
+body.home-page .hero-shell:focus-within,
+body.home-page .hero-aside,
+body.home-page .hero-aside:hover,
+body.home-page .three-hero-wrap,
+body.home-page .three-hero-wrap:hover {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+body.home-page .hero-shell::before,
+body.home-page .hero-shell::after,
+body.home-page .hero-aside::before,
+body.home-page .hero-aside::after,
+body.home-page .three-hero-wrap::before,
+body.home-page .three-hero-wrap::after {
+    display: none !important;
+    content: none !important;
+}
+
+@media (max-width: 940px) {
+    .profile-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .profile-side .btn,
+    #upgrade-btn,
+    #redeem-btn {
+        max-width: none !important;
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .auth-page .auth-brand {
+        gap: .65rem !important;
+    }
+
+    .auth-page .brand-wordmark-img {
+        width: clamp(180px, 56vw, 235px) !important;
+    }
+
+    .auth-page .auth-brand img:not(.brand-wordmark-img) {
+        width: 42px !important;
+        height: 42px !important;
+        flex-basis: 42px !important;
+    }
+}

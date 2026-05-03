@@ -1,0 +1,339 @@
+/* Corrección de distribución comercial: home sin hover pesado, sin sombra gris, logo sin caja y pricing limpio. */
+
+:root {
+    --pt-red-clean: #b1121b;
+    --pt-red-clean-dark: #8f0f17;
+    --pt-ink-clean: #101216;
+    --pt-muted-clean: #505865;
+    --pt-line-clean: rgba(16, 18, 22, 0.13);
+}
+
+html,
+body {
+    overflow-x: hidden !important;
+}
+
+/* HOME: fuera hover, fuera spotlight y fuera sombra/fondo gris que ensuciaba el bloque principal */
+body.home-page .page-3d-scene {
+    display: none !important;
+}
+
+body.home-page .hero,
+body.home-page .hero-pro {
+    overflow: hidden !important;
+    isolation: isolate !important;
+}
+
+body.home-page .hero-shell {
+    display: grid !important;
+    grid-template-columns: minmax(0, .96fr) minmax(360px, .82fr) !important;
+    gap: clamp(2.75rem, 6vw, 5.25rem) !important;
+    align-items: center !important;
+    min-height: auto !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: clamp(4.2rem, 8vw, 7.2rem) 0 clamp(2rem, 4vw, 3.2rem) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+    overflow: visible !important;
+}
+
+body.home-page .hero-shell.premium-spotlight,
+body.home-page .hero-shell.premium-spotlight:hover,
+body.home-page .hero-shell.premium-spotlight:focus-within,
+body.home-page .hero .premium-spotlight:hover,
+body.home-page .hero .premium-spotlight:focus-within {
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+body.home-page .hero-shell.premium-spotlight::before,
+body.home-page .hero .premium-spotlight::before,
+body.home-page .hero-aside::before,
+body.home-page .hero-aside::after,
+body.home-page .three-hero-wrap::before,
+body.home-page .three-hero-wrap::after,
+body.home-page .hero-3d-panel::before,
+body.home-page .hero-preview::before {
+    display: none !important;
+    opacity: 0 !important;
+    content: none !important;
+}
+
+body.home-page .hero-copy {
+    max-width: 760px !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+}
+
+body.home-page .hero h1 {
+    max-width: 780px !important;
+    font-size: clamp(4.15rem, 7.65vw, 7.65rem) !important;
+    line-height: .88 !important;
+    letter-spacing: -.078em !important;
+    overflow-wrap: normal !important;
+    text-wrap: balance !important;
+}
+
+body.home-page .hero-desc {
+    max-width: 720px !important;
+    color: var(--pt-muted-clean) !important;
+    font-size: clamp(1.05rem, 1.35vw, 1.34rem) !important;
+    line-height: 1.7 !important;
+}
+
+body.home-page .three-hero-wrap,
+body.home-page .hero-aside {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: visible !important;
+    transform: none !important;
+}
+
+body.home-page .three-stage {
+    background: transparent !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+body.home-page .hero-preview,
+body.home-page .pro-preview-card,
+body.home-page .hero-3d-panel {
+    background: rgba(255, 255, 255, .92) !important;
+    border: 1px solid rgba(16, 18, 22, .10) !important;
+    box-shadow: 0 18px 42px rgba(16, 18, 22, .08) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    transform: none !important;
+}
+
+body.home-page .hero-signal-card {
+    box-shadow: 0 14px 30px rgba(16, 18, 22, .10) !important;
+    transform: none !important;
+}
+
+body.home-page .hero-proof {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    margin-top: clamp(1.8rem, 3vw, 2.5rem) !important;
+    border-top: 1px solid var(--pt-line-clean) !important;
+    border-bottom: 1px solid var(--pt-line-clean) !important;
+}
+
+body.home-page .hero-stat {
+    background: transparent !important;
+    border: 0 !important;
+    border-right: 1px solid var(--pt-line-clean) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 1rem 1.1rem !important;
+    min-width: 0 !important;
+}
+
+body.home-page .hero-stat:last-child {
+    border-right: 0 !important;
+}
+
+body.home-page .hero-stat strong {
+    color: var(--pt-ink-clean) !important;
+}
+
+body.home-page .hero-stat span {
+    color: var(--pt-muted-clean) !important;
+}
+
+/* Pricing: sin etiqueta RECOMENDADO, solo PRO, y sin botones/tarjetas desproporcionados. */
+.plan-grid-duo,
+body.home-page .plan-grid-duo {
+    width: min(100%, 980px) !important;
+    margin-inline: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(280px, 1fr)) !important;
+    gap: clamp(1.4rem, 3vw, 2rem) !important;
+    align-items: stretch !important;
+}
+
+.plan-card,
+body.home-page .plan-card {
+    min-height: 0 !important;
+    padding: clamp(1.8rem, 3vw, 2.35rem) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1rem !important;
+    transform: none !important;
+    box-shadow: 0 18px 42px rgba(16, 18, 22, .08) !important;
+}
+
+.plan-card:hover,
+.plan-card.premium-spotlight:hover {
+    transform: none !important;
+    box-shadow: 0 18px 42px rgba(16, 18, 22, .08) !important;
+}
+
+.plan-card.premium-spotlight::before,
+.plan-card::before {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+.plan-badge,
+.plan-featured .plan-badge,
+.plan-card .plan-badge {
+    display: none !important;
+}
+
+.plan-name {
+    width: max-content !important;
+    margin: 0 0 .15rem 0 !important;
+    padding: .44rem .78rem !important;
+    border-radius: 999px !important;
+    background: rgba(177, 18, 27, .085) !important;
+    border: 1px solid rgba(177, 18, 27, .18) !important;
+    color: var(--pt-red-clean-dark) !important;
+    font-size: .88rem !important;
+    font-weight: 950 !important;
+    letter-spacing: .055em !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+}
+
+.plan-card h3 {
+    margin: .15rem 0 .2rem !important;
+    font-size: clamp(2.2rem, 4vw, 3.2rem) !important;
+    line-height: .98 !important;
+}
+
+.plan-card p:not(.plan-name) {
+    max-width: 30rem !important;
+    margin: 0 !important;
+    color: var(--pt-muted-clean) !important;
+    line-height: 1.55 !important;
+}
+
+.plan-card ul {
+    margin: .6rem 0 1.1rem !important;
+    padding: 0 !important;
+    display: grid !important;
+    gap: .72rem !important;
+}
+
+.plan-card .btn,
+.plan-card .btn-full {
+    margin-top: auto !important;
+    min-height: 52px !important;
+    padding: 0 1.25rem !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: none !important;
+}
+
+/* Auth: el wordmark no va dentro de una caja. */
+.auth-brand,
+.auth-brand.auth-brand-back,
+.auth-showcase .auth-brand,
+.auth-card .auth-brand,
+.auth-brand-text {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: visible !important;
+}
+
+.auth-brand.auth-brand-back {
+    margin-bottom: clamp(1.5rem, 3vw, 2.3rem) !important;
+}
+
+.auth-brand .brand-wordmark-img,
+.auth-brand-back .brand-wordmark-img {
+    display: block !important;
+    width: clamp(210px, 22vw, 300px) !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    overflow: visible !important;
+}
+
+.auth-brand-text span {
+    color: var(--pt-muted-clean) !important;
+}
+
+/* Mantener modales siempre en capa visible. */
+dialog.pt-dialog,
+.pt-dialog[open] {
+    position: fixed !important;
+    inset: 50% auto auto 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 2147483647 !important;
+    max-width: min(92vw, 520px) !important;
+    width: min(92vw, 520px) !important;
+    margin: 0 !important;
+}
+
+.modal-overlay,
+.pt-modal-overlay,
+.completion-modal-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    min-height: 100dvh !important;
+    display: grid !important;
+    place-items: center !important;
+    z-index: 2147483000 !important;
+    overflow: hidden !important;
+}
+
+@media (max-width: 1120px) {
+    body.home-page .hero-shell {
+        grid-template-columns: 1fr !important;
+        padding-top: clamp(3rem, 8vw, 5rem) !important;
+    }
+
+    body.home-page .hero-copy {
+        max-width: 860px !important;
+    }
+
+    body.home-page .hero h1 {
+        font-size: clamp(3.5rem, 10vw, 6.4rem) !important;
+        max-width: 820px !important;
+    }
+
+    body.home-page .hero-aside {
+        max-width: 720px !important;
+        width: 100% !important;
+        margin-inline: auto !important;
+    }
+}
+
+@media (max-width: 780px) {
+    body.home-page .hero-proof,
+    .plan-grid-duo,
+    body.home-page .plan-grid-duo {
+        grid-template-columns: 1fr !important;
+    }
+
+    body.home-page .hero-stat {
+        border-right: 0 !important;
+        border-bottom: 1px solid var(--pt-line-clean) !important;
+    }
+
+    body.home-page .hero-stat:last-child {
+        border-bottom: 0 !important;
+    }
+
+    body.home-page .hero h1 {
+        font-size: clamp(3rem, 14vw, 4.7rem) !important;
+    }
+}
